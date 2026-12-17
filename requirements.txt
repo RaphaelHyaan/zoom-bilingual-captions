@@ -1,0 +1,11 @@
+ctranslate2==4.6.0
+numpy==2.2.6
+psutil==7.2.2
+PyAudioWPatch==0.2.12.9
+PyYAML==6.0.5
+sentencepiece==0.2.3
+setuptools==80.10.2
+sherpa-onnx-core==1.13.8
+sherpa-onnx==1.13.8
+soxr==1.2.0
+websocket-client==1.8.0

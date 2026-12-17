@@ -1,0 +1,105 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="字幕设置" WindowStartupLocation="CenterScreen" WindowStyle="None" ResizeMode="NoResize"
+ Width="464" SizeToContent="Height" Topmost="True" ShowInTaskbar="False" UseLayoutRounding="True"
+ AllowsTransparency="True" Background="Transparent" TextOptions.TextFormattingMode="Ideal"
+ FontFamily="Segoe UI, Microsoft YaHei UI" FontSize="14" Foreground="{DynamicResource Ink}">
+ <Window.Resources>
+  <Style TargetType="Button">
+   <Setter Property="Foreground" Value="{DynamicResource Ink}"/><Setter Property="Background" Value="Transparent"/>
+   <Setter Property="Cursor" Value="Hand"/><Setter Property="Height" Value="34"/><Setter Property="Padding" Value="13,0"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+    <Border x:Name="B" Background="{TemplateBinding Background}" CornerRadius="17" Padding="{TemplateBinding Padding}">
+     <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+    </Border>
+    <ControlTemplate.Triggers>
+      <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="B" Property="Background" Value="{DynamicResource Hover}"/><Setter Property="Foreground" Value="{DynamicResource Ink}"/></Trigger>
+      <Trigger Property="IsPressed" Value="True"><Setter TargetName="B" Property="Opacity" Value=".68"/></Trigger>
+    </ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style TargetType="CheckBox">
+    <Setter Property="Cursor" Value="Hand"/><Setter Property="HorizontalAlignment" Value="Right"/>
+    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="CheckBox">
+     <Border x:Name="Track" Width="36" Height="21" CornerRadius="11" Background="{DynamicResource Line}">
+      <Ellipse x:Name="Knob" HorizontalAlignment="Left" Width="15" Height="15" Margin="3" Fill="{DynamicResource Paper}"/>
+     </Border>
+     <ControlTemplate.Triggers>
+      <Trigger Property="IsChecked" Value="True"><Setter TargetName="Track" Property="Background" Value="{DynamicResource Ink}"/><Setter TargetName="Knob" Property="HorizontalAlignment" Value="Right"/></Trigger>
+      <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Track" Property="Opacity" Value=".72"/></Trigger>
+     </ControlTemplate.Triggers>
+    </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style x:Key="Field" TargetType="Border">
+   <Setter Property="CornerRadius" Value="11"/><Setter Property="BorderBrush" Value="{DynamicResource Line}"/>
+   <Setter Property="BorderThickness" Value="1"/><Setter Property="Height" Value="40"/><Setter Property="Margin" Value="0,8,0,0"/>
+  </Style>
+  <Style TargetType="TextBox">
+   <Setter Property="Background" Value="Transparent"/><Setter Property="Foreground" Value="{DynamicResource Ink}"/>
+   <Setter Property="CaretBrush" Value="{DynamicResource Ink}"/><Setter Property="BorderThickness" Value="0"/>
+   <Setter Property="VerticalContentAlignment" Value="Center"/><Setter Property="Padding" Value="10,0"/>
+  </Style>
+  <Style x:Key="Note" TargetType="TextBlock">
+   <Setter Property="FontSize" Value="12"/><Setter Property="Foreground" Value="{DynamicResource Muted}"/>
+   <Setter Property="TextWrapping" Value="Wrap"/><Setter Property="Margin" Value="0,5,0,0"/>
+  </Style>
+ </Window.Resources>
+ <Border Name="SettingsCard" Background="{DynamicResource Paper}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="20" Padding="24,15,24,19" Margin="16">
+  <Border.Effect><DropShadowEffect ShadowDepth="3" BlurRadius="16" Opacity=".2" Color="#121212"/></Border.Effect>
+  <StackPanel>
+   <DockPanel Name="TitleBar" Background="Transparent" Margin="0,0,0,16">
+    <Button DockPanel.Dock="Right" Name="CloseSettings" ToolTip="关闭" IsCancel="True" Width="32" Padding="0">
+     <Path Stroke="{DynamicResource Ink}" StrokeThickness="1.5" Data="M2,2 L13,13 M2,13 L13,2" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+    </Button>
+    <TextBlock Text="设置" FontSize="19" VerticalAlignment="Center" FontWeight="DemiBold"/>
+   </DockPanel>
+   <ScrollViewer Name="SettingsScroll" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+    <StackPanel>
+     <DockPanel>
+      <Button DockPanel.Dock="Right" Name="RemoveKey" Height="22" Padding="6,0" FontSize="12" Foreground="{DynamicResource Sub}" Content="移除"/>
+      <TextBlock Text="OpenAI API 密钥" VerticalAlignment="Center" FontWeight="Medium"/>
+     </DockPanel>
+     <Border Style="{StaticResource Field}">
+      <Grid>
+       <TextBlock Name="KeyHint" FontSize="13" Foreground="{DynamicResource Muted}" Margin="12,0" VerticalAlignment="Center" IsHitTestVisible="False"/>
+       <PasswordBox Name="KeyInput" MaxLength="512" VerticalContentAlignment="Center" BorderThickness="0" Padding="10,0" Background="Transparent" Foreground="{DynamicResource Ink}" CaretBrush="{DynamicResource Ink}" AutomationProperties.Name="OpenAI API 密钥"/>
+      </Grid>
+     </Border>
+     <TextBlock Style="{StaticResource Note}" Text="由 Windows 为当前用户加密保存。完全离线模式无需密钥。"/>
+     <DockPanel Margin="0,19,0,0">
+      <CheckBox Name="UseProxy" DockPanel.Dock="Right" AutomationProperties.Name="使用 HTTP 代理"/>
+      <TextBlock Text="HTTP 代理" VerticalAlignment="Center"/>
+     </DockPanel>
+     <Border Name="ProxyFrame" Style="{StaticResource Field}">
+      <Grid>
+       <TextBlock Name="ProxyHint" Text="主机名或 IP 地址及端口" FontSize="13" Foreground="{DynamicResource Muted}" Margin="12,0" VerticalAlignment="Center" IsHitTestVisible="False"/>
+       <TextBox Name="ProxyInput" MaxLength="300" AutomationProperties.Name="HTTP 代理地址"/>
+      </Grid>
+     </Border>
+     <Border Height="1" Background="{DynamicResource Line}" Margin="0,21,0,18"/>
+     <TextBlock Text="监控软件"/>
+     <Border Style="{StaticResource Field}">
+      <DockPanel>
+       <Button Name="Apps" DockPanel.Dock="Right" ToolTip="选择运行中的应用" Height="32" Padding="12,0" Margin="2">
+        <Path Stroke="{DynamicResource Sub}" StrokeThickness="1.5" Data="M0,1 L5,6 L10,1" StrokeLineJoin="Round"/>
+       </Button>
+       <TextBox Name="Target" MaxLength="100" AutomationProperties.Name="应用进程名"/>
+      </DockPanel>
+     </Border>
+     <TextBlock Style="{StaticResource Note}" Text="选择运行中的应用，或输入进程名。使用系统声音时不筛选应用。"/>
+     <DockPanel Margin="0,21,0,1">
+      <CheckBox Name="KeepHistory" DockPanel.Dock="Right" VerticalAlignment="Center" AutomationProperties.Name="本地保存翻译历史"/>
+      <StackPanel>
+       <TextBlock Text="本地保存翻译历史"/>
+       <TextBlock Style="{StaticResource Note}" Text="只保存双语文本。关闭后保留已有文件。"/>
+      </StackPanel>
+     </DockPanel>
+    </StackPanel>
+   </ScrollViewer>
+   <TextBlock Name="Validation" TextWrapping="Wrap" Foreground="#D46A38" FontSize="12" Margin="0,9,0,0" Visibility="Collapsed"/>
+   <DockPanel Margin="0,21,0,0">
+    <Button Name="Apply" Content="保存" MinWidth="72" DockPanel.Dock="Right" IsDefault="True" Background="{DynamicResource Ink}" Foreground="{DynamicResource Paper}"/>
+    <Button Name="Cancel" Content="取消" IsCancel="True" Margin="0,0,7,0" HorizontalAlignment="Right"/>
+   </DockPanel>
+  </StackPanel>
+ </Border>
+</Window>
